@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background-color: #070a10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Courier New", monospace;
+}
+
+#game-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #1e293b;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.85);
+}
+
+#game-canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.game-canvas-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#touch-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 12px;
+}
+
+#touch-controls.active {
+  display: flex;
+}
+
+.tc-dpad, .tc-actions {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tc-mid-row {
+  display: flex;
+  gap: 4px;
+}
+
+.tc-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  max-width: 150px;
+  justify-content: flex-end;
+}
+
+.tc-btn {
+  width: 38px;
+  height: 38px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid #475569;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.tc-btn:active {
+  background: rgba(56, 189, 248, 0.45);
+  border-color: #38bdf8;
+}
+
+.tc-btn.is-pressed {
+  background: rgba(56, 189, 248, 0.62);
+  border-color: #7dd3fc;
+  transform: translateY(1px);
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  #touch-controls {
+    padding: 8px;
+  }
+
+  .tc-actions {
+    max-width: 112px;
+    gap: 3px;
+  }
+
+  .tc-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 8px;
+  }
+}

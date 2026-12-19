@@ -1,0 +1,9 @@
+{
+  "name": "elemental-chronicles-2-5d",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tests/smoke.mjs"
+  }
+}

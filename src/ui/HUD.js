@@ -1,0 +1,81 @@
+import { GameConfig } from '../config/GameConfig.js';
+
+export class HUD {
+  enqueueRender(cmd, { saveState, dayNight, vulkanContext, activeQuestDone, inventoryOpen = false }) {
+    const elem = GameConfig.ELEMENTS[saveState.element] || GameConfig.ELEMENTS.FIRE;
+
+    cmd.drawUI((uctx) => {
+      // Bảng chỉ số góc trái trên
+      uctx.fillStyle = 'rgba(9, 13, 22, 0.82)';
+      uctx.fillRect(6, 6, 146, 40);
+      uctx.strokeStyle = '#334155';
+      uctx.strokeRect(6.5, 6.5, 145, 39);
+
+      // Thanh HP
+      uctx.fillStyle = '#1e293b';
+      uctx.fillRect(12, 12, 84, 6);
+      uctx.fillStyle = '#ef4444';
+      uctx.fillRect(12, 12, Math.round(84 * (saveState.hp / saveState.maxHp)), 6);
+
+      // Thanh Stamina
+      uctx.fillStyle = '#1e293b';
+      uctx.fillRect(12, 21, 84, 5);
+      uctx.fillStyle = '#38bdf8';
+      uctx.fillRect(12, 21, Math.round(84 * (saveState.stamina / saveState.maxStamina)), 5);
+
+      uctx.fillStyle = '#f8fafc';
+      uctx.font = 'bold 7px "Courier New", monospace';
+      uctx.textAlign = 'left';
+      uctx.fillText(`LV.${saveState.level} | ATK:${saveState.atk} | ${saveState.gold}G`, 12, 36);
+
+      // Huy hiệu Nguyên tố
+      uctx.fillStyle = elem.color;
+      uctx.fillText(`[Q] ${elem.name.toUpperCase()}`, 102, 18);
+      uctx.fillStyle = '#facc15';
+      uctx.fillText(`PVP:${saveState.pvpRating}`, 102, 28);
+
+      // Góc phải trên: Thời gian & Thông số Vulkan Render Pipeline
+      uctx.fillStyle = 'rgba(9, 13, 22, 0.82)';
+      uctx.fillRect(322, 6, 152, 34);
+      uctx.fillStyle = '#38bdf8';
+      uctx.textAlign = 'right';
+      uctx.fillText(`${vulkanContext.backendName}`, 468, 15);
+      uctx.fillStyle = '#e2e8f0';
+      uctx.fillText(`TIME ${dayNight.getFormattedTime()} | BATCH: ${cmd.drawCallCount} DC`, 468, 25);
+      uctx.fillStyle = activeQuestDone ? '#4ade80' : '#facc15';
+      uctx.fillText(activeQuestDone ? 'QUEST: HOÀN THÀNH!' : 'QUEST: HẠ QUÁI / KHAI THÁC (2)', 468, 35);
+
+      // Thanh phím tắt dưới đáy
+      uctx.fillStyle = 'rgba(9, 13, 22, 0.78)';
+      uctx.fillRect(6, 254, 468, 12);
+      uctx.fillStyle = '#94a3b8';
+      uctx.textAlign = 'center';
+      uctx.fillText('[WASD] Đi | [SHIFT] Chạy | [SPACE] Nhảy | [J] Đánh | [K] Skill | [Q] Hệ | [E] Dùng | [F] Câu | [I] Túi', 240, 262);
+
+      if (inventoryOpen) {
+        uctx.fillStyle = 'rgba(9, 13, 22, 0.94)';
+        uctx.fillRect(130, 62, 220, 150);
+        uctx.strokeStyle = '#facc15';
+        uctx.strokeRect(130.5, 62.5, 219, 149);
+        uctx.fillStyle = '#facc15';
+        uctx.textAlign = 'center';
+        uctx.font = 'bold 10px "Courier New", monospace';
+        uctx.fillText('TÚI ĐỒ & TRANG BỊ', 240, 78);
+        uctx.textAlign = 'left';
+        uctx.font = '8px "Courier New", monospace';
+        const rows = [
+          `Gỗ ${saveState.inventory.wood}  Quặng ${saveState.inventory.ore}  Tinh thạch ${saveState.inventory.crystal}`,
+          `Thảo dược ${saveState.inventory.herb}  Lõi Hư Không ${saveState.inventory.boss_core}`,
+          `Cá Chép ${saveState.fishCaught.fish_carp}  Cá Hồi ${saveState.fishCaught.fish_trout}`,
+          `Cá Koi ${saveState.fishCaught.fish_koi}  Cá Rồng ${saveState.fishCaught.fish_dragon}`,
+          `Vũ khí T${saveState.weaponTier}  Giáp T${saveState.armorTier || 0}`,
+          'Nhấn [I] hoặc [E] để đóng'
+        ];
+        rows.forEach((text, index) => {
+          uctx.fillStyle = index === rows.length - 1 ? '#94a3b8' : '#f8fafc';
+          uctx.fillText(text, 148, 98 + index * 17);
+        });
+      }
+    });
+  }
+}
