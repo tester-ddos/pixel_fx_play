@@ -51,23 +51,50 @@ site root; runtime imports and asset paths are relative to the project.
 
 ```sh
 npm run check
-node tests/pixelfx-smoke.mjs
+node tools/validate-assets.mjs
 ```
 
 The browser entry point is `index.html`; smoke coverage is in `tests/`.
+`npm run check` runs gameplay, offline-save, sprite-atlas and PixelFX smoke
+tests.
 PixelFX's MIT license, upstream notice, provenance and usage guidance are in
 `vendor/pixelfx/`, `THIRD_PARTY_NOTICES.md`, `UPSTREAM.md` and
 `PIXELFX_USAGE.md`.
 
+## Save import/export integration
+
+`src/data/SaveSystem.js` provides local autosave, event-triggered saves,
+`importSave(text)`, `importFile(file)`, `exportSave()`, `downloadSave()`, and
+schema validation. `src/ui/SaveControls.js` provides the standalone mount API:
+
+```js
+import { SaveControls } from './src/ui/SaveControls.js';
+SaveControls.mount(app.saveSystem, document.getElementById('save-controls'));
+```
+
+The browser entry point mounts the controls in the existing `#save-controls`
+container and connects the app event system to `SaveSystem`. JSON files are
+validated before being applied and are never sent over a network.
+
+The files `assets/backgrounds/background_{wood,fire,water,metal}.json` are
+authoring-only zone group manifests. Runtime background loading uses the
+per-image far/near sidecars referenced by `ASSET_MANIFEST.json`; it does not
+load those group JSON files through `SpriteAtlasLoader.getBackground`.
+
 ## Known limitations
 
-- Multiplayer is explicitly a local `NetworkSyncStub`; simulated peers are
-  not connected to a server and do not provide online PvP/shared-world play.
-  Their chat bubbles are local demo messages; `setChatMessage(peerId, text,
-  duration)` updates a simulated peer bubble.
-- Character, NPC, creature and terrain art is assembled from pixel-snapped
-  palette quads in code; no original v0.3.1 art pack was present in the
-  supplied inputs. PixelFX renders real upstream effects and preview sheets.
+- Multiplayer has no real local co-op AI and no network backend.
+  `NetworkSyncStub` is disconnected and has no player fixtures, transport, or
+  chat. The arena PvP opponent remains an existing local gameplay bot.
+- Saves are local to the browser via `localStorage`. JSON export/import uses a
+  file on the user's device only. There is no backend, database, WebSocket,
+  remote account, or external network sync.
+- The project now includes generated character, NPC, enemy, tile, prop, icon,
+  and parallax PNG sheets. They are useful project-created art, but remain
+  lower-detail than the inline visual references. The references were
+  provided inline only and are absent from `assets/_references/`, so their
+  original pixel dimensions cannot be verified here. PixelFX is separately
+  vendored upstream art/effects.
 - Bloom falls back to normalized RGBA8 targets when float color rendering is
   unsupported or its HDR framebuffers are incomplete. Point-light processing
   is capped by the selected graphics preset.

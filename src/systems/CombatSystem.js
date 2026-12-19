@@ -82,6 +82,10 @@ export class CombatSystem {
       player.saveState.hp = player.saveState.maxHp;
       player.saveState.atk += 4;
       player.say('LEVEL UP!');
+      this.events.emit('player:level-up', {
+        level: player.saveState.level,
+        nextXp: player.saveState.nextXp
+      });
     }
     this.events.emit('enemy:killed', enemy);
     if (enemy.tier === 'server_boss') {

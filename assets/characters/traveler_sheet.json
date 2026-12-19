@@ -1,0 +1,90 @@
+{
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "frameCount": 24,
+  "animations": {
+    "idle": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        10,
+        11
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "attack": {
+      "frames": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "skill": {
+      "frames": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "fish": {
+      "frames": [
+        22,
+        23
+      ],
+      "fps": 5,
+      "loop": true
+    }
+  },
+  "anchor": {
+    "x": 0.5,
+    "y": 0.9
+  },
+  "palette": [
+    "#111827",
+    "#263445",
+    "#3e5962",
+    "#63827a",
+    "#a9b58a",
+    "#e5d7a8",
+    "#f4f0d8",
+    "#552e3a",
+    "#a94c4c",
+    "#ed8750",
+    "#f6c45b",
+    "#327da0",
+    "#58bdba",
+    "#7182b7",
+    "#ad8fd1",
+    "#eff7f0"
+  ],
+  "license": "project-generated"
+}

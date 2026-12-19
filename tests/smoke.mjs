@@ -121,14 +121,12 @@ const pixels = composite(frame, new Uint8ClampedArray(frame.w * frame.h * 4), nu
 assert.ok(pixels.some((value, index) => index % 4 === 3 && value > 0), 'vendored PixelFX module renders visible pixels');
 
 const peers = new NetworkSyncStub();
-const oldPeerX = peers.remotePlayers[0].x;
 peers.update(0.1);
-assert.notEqual(peers.remotePlayers[0].x, oldPeerX, 'network stub advances simulated peers');
-assert.equal(peers.setChatMessage('peer_1', 'Mining   nearby', 2), true);
-assert.equal(peers.remotePlayers[0].message, 'Mining nearby', 'peer chat text is normalized');
-peers.update(2);
-assert.equal(peers.remotePlayers[0].messageTimer, 0, 'peer chat bubble expires');
-assert.equal(peers.setChatMessage('missing-peer', 'Hello'), false);
+assert.equal(peers.connected, false);
+assert.equal(peers.roomId, null);
+assert.equal(peers.localOnly, true);
+assert.deepEqual(peers.remotePlayers, [], 'offline mode does not display fake remote peers');
+assert.equal(peers.setChatMessage('peer_1', 'Hello'), false);
 const reactionEnemy = new Enemy25D({ id: 'reaction', name: 'Wood Enemy', element: 'WOOD', x: 0, y: 0, maxHp: 80 });
 assert.deepEqual(reactionEnemy.takeElementalDamage(20, 'FIRE'), { dealt: 27, reaction: true });
 
@@ -144,4 +142,4 @@ assert.deepEqual(
   [[3, 8], [8, 20], [16, 36], [24, 48]]
 );
 
-console.log('PASS save persistence, combat combo/skill, quest chain, crafting, fishing, dungeon, PvP, movement, depth sorting, PixelFX rendering, network peers/chat lifecycle');
+console.log('PASS save persistence, combat combo/skill, quest chain, crafting, fishing, dungeon, PvP, movement, depth sorting, PixelFX rendering, offline network stub');

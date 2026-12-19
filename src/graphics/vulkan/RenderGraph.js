@@ -36,8 +36,8 @@ export class RenderGraph {
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    // Instance Buffer: destRect(4) + uvRect(4) + color(4) + depthZ(1) = 13 floats / instance
-    this.floatsPerInstance = 13;
+    // Instance data carries both solid quads and atlas sprites in one batch.
+    this.floatsPerInstance = 15;
     this.instanceData = new Float32Array(maxQuads * this.floatsPerInstance);
     this.instanceVbo = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, this.instanceVbo);
@@ -59,6 +59,14 @@ export class RenderGraph {
     gl.enableVertexAttribArray(4);
     gl.vertexAttribPointer(4, 1, gl.FLOAT, false, stride, 48);
     gl.vertexAttribDivisor(4, 1);
+
+    gl.enableVertexAttribArray(5);
+    gl.vertexAttribPointer(5, 1, gl.FLOAT, false, stride, 52);
+    gl.vertexAttribDivisor(5, 1);
+
+    gl.enableVertexAttribArray(6);
+    gl.vertexAttribPointer(6, 1, gl.FLOAT, false, stride, 56);
+    gl.vertexAttribDivisor(6, 1);
 
     gl.bindVertexArray(null);
 
@@ -199,8 +207,9 @@ export class RenderGraph {
     const prog = this.vk.programs.sprite;
     gl.useProgram(prog);
     gl.uniform2f(gl.getUniformLocation(prog, 'u_resolution'), W, H);
-    gl.uniform1i(gl.getUniformLocation(prog, 'u_useTexture'), 0);
+    gl.uniform1i(gl.getUniformLocation(prog, 'u_atlas'), 0);
     gl.uniform3fv(gl.getUniformLocation(prog, 'u_ambientLight'), this.lighting.ambientRgb);
+    this._bindSpriteAtlas();
 
     // Upload Dynamic Point Lights
     const activeLights = this.lighting.lights.slice(0, preset.dynamicLights);
@@ -241,6 +250,8 @@ export class RenderGraph {
       this.instanceData[base + 10] = q.color[2];
       this.instanceData[base + 11] = q.color[3];
       this.instanceData[base + 12] = 0.0;
+      this.instanceData[base + 13] = q.textured ? 1 : 0;
+      this.instanceData[base + 14] = q.flipX ? 1 : 0;
     }
 
     if (count > 0) {
@@ -276,12 +287,11 @@ export class RenderGraph {
     const uctx = this.vk.uiCtx;
     uctx.clearRect(0, 0, W, H);
     for (const drawFn of this.cmd.uiDrawCalls) {
-      drawFn(uctx);
+      drawFn(uctx, this.cmd.spriteAtlas);
     }
 
     gl.useProgram(prog);
     gl.uniform2f(gl.getUniformLocation(prog, 'u_resolution'), W, H);
-    gl.uniform1i(gl.getUniformLocation(prog, 'u_useTexture'), 1);
     gl.uniform3fv(gl.getUniformLocation(prog, 'u_ambientLight'), [1, 1, 1]);
     gl.uniform1i(gl.getUniformLocation(prog, 'u_lightCount'), 0);
 
@@ -290,7 +300,7 @@ export class RenderGraph {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.vk.uiCanvas);
     gl.uniform1i(gl.getUniformLocation(prog, 'u_atlas'), 0);
 
-    this.instanceData.set([0, 0, W, H, 0, 0, 1, 1, 1, 1, 1, 1, 0]);
+    this.instanceData.set([0, 0, W, H, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0]);
     gl.bindVertexArray(this.spriteVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.instanceVbo);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.instanceData.subarray(0, this.floatsPerInstance));
@@ -316,11 +326,10 @@ export class RenderGraph {
     const program = this.vk.programs.sprite;
     gl.useProgram(program);
     gl.uniform2f(gl.getUniformLocation(program, 'u_resolution'), this.vk.logicalWidth, this.vk.logicalHeight);
-    gl.uniform1i(gl.getUniformLocation(program, 'u_useTexture'), 1);
     gl.uniform1i(gl.getUniformLocation(program, 'u_atlas'), 0);
     gl.uniform3fv(gl.getUniformLocation(program, 'u_ambientLight'), [1, 1, 1]);
     gl.uniform1i(gl.getUniformLocation(program, 'u_lightCount'), 0);
-    this.instanceData.set([0, 0, this.vk.logicalWidth, this.vk.logicalHeight, 0, 0, 1, 1, 1, 1, 1, 1, 0]);
+    this.instanceData.set([0, 0, this.vk.logicalWidth, this.vk.logicalHeight, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0]);
     gl.bindVertexArray(this.spriteVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.instanceVbo);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.instanceData.subarray(0, this.floatsPerInstance));
@@ -336,6 +345,9 @@ export class RenderGraph {
     ctx.fillRect(0, 0, W, H);
 
     for (const q of this.cmd.quadCommands) {
+      if (q.textured && q.spriteFrame && this.cmd.spriteAtlas?.drawFrame(
+        ctx, q.spriteFrame, q.x, q.y, q.w, q.h, q.flipX
+      )) continue;
       const [r, g, b, a] = q.color;
       ctx.fillStyle = `rgba(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}, ${a})`;
       ctx.fillRect(q.x, q.y, q.w, q.h);
@@ -343,7 +355,25 @@ export class RenderGraph {
     if (fxSurfaces?.back) ctx.drawImage(fxSurfaces.back, 0, 0);
     if (fxSurfaces?.front) ctx.drawImage(fxSurfaces.front, 0, 0);
     for (const drawFn of this.cmd.uiDrawCalls) {
-      drawFn(ctx);
+      drawFn(ctx, this.cmd.spriteAtlas);
     }
+  }
+
+  _bindSpriteAtlas() {
+    const gl = this.vk.gl;
+    const canvas = this.cmd.spriteAtlas?.atlasCanvas;
+    if (canvas && canvas !== this.atlasCanvas) {
+      if (!this.atlasTexture) this.atlasTexture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, this.atlasTexture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+      this.atlasCanvas = canvas;
+    }
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.atlasTexture || this.vk.uiTexture);
   }
 }

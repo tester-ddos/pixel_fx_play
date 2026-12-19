@@ -1,0 +1,44 @@
+{
+  "frameWidth": 48,
+  "frameHeight": 64,
+  "frameCount": 2,
+  "animations": {
+    "dungeon_gate": {
+      "frames": [
+        0
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "server_boss_gate": {
+      "frames": [
+        1
+      ],
+      "fps": 1,
+      "loop": true
+    }
+  },
+  "anchor": {
+    "x": 0.5,
+    "y": 1
+  },
+  "palette": [
+    "#111827",
+    "#263445",
+    "#3e5962",
+    "#63827a",
+    "#a9b58a",
+    "#e5d7a8",
+    "#f4f0d8",
+    "#552e3a",
+    "#a94c4c",
+    "#ed8750",
+    "#f6c45b",
+    "#327da0",
+    "#58bdba",
+    "#7182b7",
+    "#ad8fd1",
+    "#eff7f0"
+  ],
+  "license": "project-generated"
+}

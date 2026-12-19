@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "assets": [
+    { "id": "player.traveler", "src": "./assets/characters/traveler_sheet.png", "metadata": "./assets/characters/traveler_sheet.json", "license": "project-generated" },
+    { "id": "npc.elder_sol", "src": "./assets/npcs/npc_elder_sol.png", "metadata": "./assets/npcs/npc_elder_sol.json", "license": "project-generated" },
+    { "id": "npc.smith_vulcan", "src": "./assets/npcs/npc_smith_vulcan.png", "metadata": "./assets/npcs/npc_smith_vulcan.json", "license": "project-generated" },
+    { "id": "npc.fisher_kai", "src": "./assets/npcs/npc_fisher_kai.png", "metadata": "./assets/npcs/npc_fisher_kai.json", "license": "project-generated" },
+    { "id": "npc.arena_lyra", "src": "./assets/npcs/npc_arena_lyra.png", "metadata": "./assets/npcs/npc_arena_lyra.json", "license": "project-generated" },
+    { "id": "enemy.slime_wood", "src": "./assets/enemies/slime_wood.png", "metadata": "./assets/enemies/slime_wood.json", "license": "project-generated" },
+    { "id": "enemy.fire_spirit", "src": "./assets/enemies/fire_spirit.png", "metadata": "./assets/enemies/fire_spirit.json", "license": "project-generated" },
+    { "id": "enemy.lightning_golem", "src": "./assets/enemies/lightning_golem.png", "metadata": "./assets/enemies/lightning_golem.json", "license": "project-generated" },
+    { "id": "enemy.pvp_shadow_duelist", "src": "./assets/enemies/pvp_shadow_duelist.png", "metadata": "./assets/enemies/pvp_shadow_duelist.json", "license": "project-generated" },
+    { "id": "enemy.void_overlord_boss", "src": "./assets/enemies/void_overlord_boss.png", "metadata": "./assets/enemies/void_overlord_boss.json", "license": "project-generated" },
+    { "id": "tileset.wood", "src": "./assets/tilesets/tileset_wood.png", "metadata": "./assets/tilesets/tileset_wood.json", "license": "project-generated" },
+    { "id": "tileset.fire", "src": "./assets/tilesets/tileset_fire.png", "metadata": "./assets/tilesets/tileset_fire.json", "license": "project-generated" },
+    { "id": "tileset.water", "src": "./assets/tilesets/tileset_water.png", "metadata": "./assets/tilesets/tileset_water.json", "license": "project-generated" },
+    { "id": "tileset.metal", "src": "./assets/tilesets/tileset_metal.png", "metadata": "./assets/tilesets/tileset_metal.json", "license": "project-generated" },
+    { "id": "background.wood.far", "src": "./assets/backgrounds/background_wood_far.png", "metadata": "./assets/backgrounds/background_wood_far.json", "license": "project-generated" },
+    { "id": "background.wood.near", "src": "./assets/backgrounds/background_wood_near.png", "metadata": "./assets/backgrounds/background_wood_near.json", "license": "project-generated" },
+    { "id": "background.fire.far", "src": "./assets/backgrounds/background_fire_far.png", "metadata": "./assets/backgrounds/background_fire_far.json", "license": "project-generated" },
+    { "id": "background.fire.near", "src": "./assets/backgrounds/background_fire_near.png", "metadata": "./assets/backgrounds/background_fire_near.json", "license": "project-generated" },
+    { "id": "background.water.far", "src": "./assets/backgrounds/background_water_far.png", "metadata": "./assets/backgrounds/background_water_far.json", "license": "project-generated" },
+    { "id": "background.water.near", "src": "./assets/backgrounds/background_water_near.png", "metadata": "./assets/backgrounds/background_water_near.json", "license": "project-generated" },
+    { "id": "background.metal.far", "src": "./assets/backgrounds/background_metal_far.png", "metadata": "./assets/backgrounds/background_metal_far.json", "license": "project-generated" },
+    { "id": "background.metal.near", "src": "./assets/backgrounds/background_metal_near.png", "metadata": "./assets/backgrounds/background_metal_near.json", "license": "project-generated" },
+    { "id": "props.resources", "src": "./assets/props/resources_sheet.png", "metadata": "./assets/props/resources_sheet.json", "license": "project-generated" },
+    { "id": "props.gates", "src": "./assets/props/gates_sheet.png", "metadata": "./assets/props/gates_sheet.json", "license": "project-generated" },
+    { "id": "ui.icons", "src": "./assets/ui/icons_sheet.png", "metadata": "./assets/ui/icons_sheet.json", "license": "project-generated" }
+  ]
+}

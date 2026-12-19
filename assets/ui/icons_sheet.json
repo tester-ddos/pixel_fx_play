@@ -1,0 +1,75 @@
+{
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "frameCount": 15,
+  "animations": {
+    "fish": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "materials": {
+      "frames": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "health_potion": {
+      "frames": [
+        9
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "elemental_badges": {
+      "frames": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "emote": {
+      "frames": [
+        14
+      ],
+      "fps": 1,
+      "loop": true
+    }
+  },
+  "anchor": {
+    "x": 0.5,
+    "y": 1
+  },
+  "palette": [
+    "#111827",
+    "#263445",
+    "#3e5962",
+    "#63827a",
+    "#a9b58a",
+    "#e5d7a8",
+    "#f4f0d8",
+    "#552e3a",
+    "#a94c4c",
+    "#ed8750",
+    "#f6c45b",
+    "#327da0",
+    "#58bdba",
+    "#7182b7",
+    "#ad8fd1",
+    "#eff7f0"
+  ],
+  "license": "project-generated"
+}

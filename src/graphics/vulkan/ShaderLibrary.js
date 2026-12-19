@@ -8,12 +8,15 @@ export const ShaderLibrary = Object.freeze({
     layout(location = 2) in vec4 a_uvRect;      // u, v, uw, vh
     layout(location = 3) in vec4 a_color;       // r, g, b, a tint
     layout(location = 4) in float a_depthZ;     // Normalized depth [0..1]
+    layout(location = 5) in float a_textured;
+    layout(location = 6) in float a_flipX;
 
     uniform vec2 u_resolution;
 
     out vec2 v_uv;
     out vec4 v_color;
     out vec2 v_worldPos;
+    out float v_textured;
 
     void main() {
       vec2 pixelPos = a_destRect.xy + a_corner * a_destRect.zw;
@@ -24,8 +27,10 @@ export const ShaderLibrary = Object.freeze({
       clipPos.y = -clipPos.y;
 
       gl_Position = vec4(clipPos, a_depthZ, 1.0);
-      v_uv = a_uvRect.xy + a_corner * a_uvRect.zw;
+      float cornerX = mix(a_corner.x, 1.0 - a_corner.x, a_flipX);
+      v_uv = a_uvRect.xy + vec2(cornerX, a_corner.y) * a_uvRect.zw;
       v_color = a_color;
+      v_textured = a_textured;
     }
   `,
 
@@ -36,9 +41,9 @@ export const ShaderLibrary = Object.freeze({
     in vec2 v_uv;
     in vec4 v_color;
     in vec2 v_worldPos;
+    in float v_textured;
 
     uniform sampler2D u_atlas;
-    uniform int u_useTexture;
     uniform vec3 u_ambientLight;
     uniform int u_lightCount;
     uniform vec4 u_lightPosRadius[16]; // xy = pos, z = radius, w = intensity
@@ -47,7 +52,7 @@ export const ShaderLibrary = Object.freeze({
     out vec4 outColor;
 
     void main() {
-      vec4 baseColor = (u_useTexture == 1) ? texture(u_atlas, v_uv) * v_color : v_color;
+      vec4 baseColor = (v_textured > 0.5) ? texture(u_atlas, v_uv) * v_color : v_color;
       if (baseColor.a < 0.01) discard;
 
       // Tính tổng ánh sáng động 2.5D (Vulkan Dynamic Lighting Pass)

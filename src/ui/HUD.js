@@ -4,7 +4,7 @@ export class HUD {
   enqueueRender(cmd, { saveState, dayNight, vulkanContext, activeQuestDone, inventoryOpen = false }) {
     const elem = GameConfig.ELEMENTS[saveState.element] || GameConfig.ELEMENTS.FIRE;
 
-    cmd.drawUI((uctx) => {
+    cmd.drawUI((uctx, spriteAtlas) => {
       // Bảng chỉ số góc trái trên
       uctx.fillStyle = 'rgba(9, 13, 22, 0.82)';
       uctx.fillRect(6, 6, 146, 40);
@@ -12,6 +12,8 @@ export class HUD {
       uctx.strokeRect(6.5, 6.5, 145, 39);
 
       // Thanh HP
+      const healthIcon = spriteAtlas?.resolve('ui.icons', null, 0, 9);
+      if (healthIcon) spriteAtlas.drawFrame(uctx, healthIcon, 4, 11, 8, 8);
       uctx.fillStyle = '#1e293b';
       uctx.fillRect(12, 12, 84, 6);
       uctx.fillStyle = '#ef4444';
@@ -29,8 +31,11 @@ export class HUD {
       uctx.fillText(`LV.${saveState.level} | ATK:${saveState.atk} | ${saveState.gold}G`, 12, 36);
 
       // Huy hiệu Nguyên tố
+      const elementIndex = { fire: 10, water: 11, wood: 12, lightning: 13 }[elem.id];
+      const elementIcon = spriteAtlas?.resolve('ui.icons', null, 0, elementIndex ?? null);
+      if (elementIcon) spriteAtlas.drawFrame(uctx, elementIcon, 101, 9, 8, 8);
       uctx.fillStyle = elem.color;
-      uctx.fillText(`[Q] ${elem.name.toUpperCase()}`, 102, 18);
+      uctx.fillText(`[Q] ${elem.name.toUpperCase()}`, elementIcon ? 111 : 102, 18);
       uctx.fillStyle = '#facc15';
       uctx.fillText(`PVP:${saveState.pvpRating}`, 102, 28);
 

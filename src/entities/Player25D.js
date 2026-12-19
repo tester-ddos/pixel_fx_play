@@ -13,6 +13,8 @@ export class Player25D {
     this.speed = 115;
     this.animationTime = 0;
     this.isMoving = false;
+    this.isRunning = false;
+    this.isFishing = false;
     this.attackTimer = 0;
     this.skillCooldown = 0;
     this.comboStep = 0;
@@ -64,8 +66,9 @@ export class Player25D {
       this.direction = dy > 0 ? 'front' : 'back';
     }
     const running = input.isDownAny('ShiftLeft', 'ShiftRight');
+    this.isRunning = running && this.isMoving;
     const moveSpeed = this.speed * (running ? 1.45 : 1);
-    if (this.isMoving) this.animationTime += dt * (running ? 13 : 9);
+    this.animationTime += dt * (this.isMoving ? (running ? 13 : 9) : 1);
     if (dx !== 0 && dy !== 0) {
       dx *= 0.7071;
       dy *= 0.7071;
@@ -101,6 +104,23 @@ export class Player25D {
     const h = 18 * unit;
     const elem = GameConfig.ELEMENTS[this.saveState.element] || GameConfig.ELEMENTS.FIRE;
     const step = this.isMoving ? Math.floor(this.animationTime) % 2 : 0;
+    const spriteId = 'player.traveler';
+    const sprite = cmd.spriteAtlas?.get(spriteId);
+    const action = this.isFishing ? 'fish'
+      : this.skillCooldown > 2.2 ? 'skill'
+        : this.attackTimer > 0 ? 'attack'
+          : this.z > 0 ? 'jump'
+            : this.isMoving ? (this.isRunning ? 'run' : 'walk') : 'idle';
+    const directionNames = this.direction === 'front' ? ['front', 'down']
+      : this.direction === 'back' ? ['back', 'up']
+        : [this.direction, 'side'];
+    const animationNames = [
+      ...directionNames.map((direction) => `${action}_${direction}`),
+      ...directionNames.map((direction) => `player_${action}_${direction}`),
+      action,
+      this.isMoving ? 'walk' : 'idle'
+    ];
+    const animation = animationNames.find((name) => sprite?.metadata.animations?.[name]) || null;
     const px = (offsetX, offsetY, partW, partH, color, depth = this.y) => {
       cmd.drawQuad({
         x: Math.round(sx - w / 2 + offsetX * unit),
@@ -114,48 +134,64 @@ export class Player25D {
     };
 
     // Bóng đổ dưới mặt đất
+    const spriteW = sprite ? sprite.metadata.frameWidth * scale : w;
+    const spriteH = sprite ? sprite.metadata.frameHeight * scale : h;
+    const shadowW = spriteW * 0.72;
     cmd.drawQuad({
-      x: sx - w * 0.5, y: groundY - 2, w, h: 4,
+      x: sx - shadowW * 0.5, y: groundY - 2, w: shadowW, h: 4,
       color: [0.02, 0.03, 0.06, 0.55], depthY: this.y - 0.1, layer: 2
     });
 
-    // Chibi pixel sprite assembled from palette blocks for all four facings.
-    const back = this.direction === 'back';
-    const faceSide = this.direction === 'left' || this.direction === 'right';
-    const skin = [0.92, 0.68, 0.47, 1];
-    const hair = [0.16, 0.12, 0.15, 1];
-    const tunic = [0.18, 0.39, 0.76, 1];
-    const boots = [0.20, 0.16, 0.18, 1];
-    px(3, 0, 6, 2, hair);
-    px(2, 2, 8, 4, back ? hair : skin);
-    px(2, 2, 8, 2, hair);
-    if (!back && !faceSide) {
-      px(4, 4, 1, 1, [0.06, 0.09, 0.14, 1]);
-      px(7, 4, 1, 1, [0.06, 0.09, 0.14, 1]);
-    } else if (!back) {
-      px(this.direction === 'right' ? 8 : 3, 4, 1, 1, [0.06, 0.09, 0.14, 1]);
+    const renderedSprite = cmd.drawSprite({
+      id: spriteId,
+      x: sx,
+      y: sy,
+      w: spriteW,
+      h: spriteH,
+      animation,
+      time: this.animationTime,
+      depthY: this.y,
+      flipX: this.direction === 'left'
+    });
+
+    if (!renderedSprite) {
+      const back = this.direction === 'back';
+      const faceSide = this.direction === 'left' || this.direction === 'right';
+      const skin = [0.92, 0.68, 0.47, 1];
+      const hair = [0.16, 0.12, 0.15, 1];
+      const tunic = [0.18, 0.39, 0.76, 1];
+      const boots = [0.20, 0.16, 0.18, 1];
+      px(3, 0, 6, 2, hair);
+      px(2, 2, 8, 4, back ? hair : skin);
+      px(2, 2, 8, 2, hair);
+      if (!back && !faceSide) {
+        px(4, 4, 1, 1, [0.06, 0.09, 0.14, 1]);
+        px(7, 4, 1, 1, [0.06, 0.09, 0.14, 1]);
+      } else if (!back) {
+        px(this.direction === 'right' ? 8 : 3, 4, 1, 1, [0.06, 0.09, 0.14, 1]);
+      }
+      px(2, 6, 8, 7, tunic);
+      px(5, 6, 2, 7, [...elem.lightRgb, 1]);
+      px(1, 7, 2, 5, tunic);
+      px(9, 7, 2, 5, tunic);
+      px(3 + step, 13, 3, 3, boots);
+      px(6 - step, 13, 3, 3, boots);
+      px(3 + step, 16, 3, 2, boots);
+      px(6 - step, 16, 3, 2, boots);
     }
-    px(2, 6, 8, 7, tunic);
-    px(5, 6, 2, 7, [...elem.lightRgb, 1]);
-    px(1, 7, 2, 5, tunic);
-    px(9, 7, 2, 5, tunic);
-    px(3 + step, 13, 3, 3, boots);
-    px(6 - step, 13, 3, 3, boots);
-    px(3 + step, 16, 3, 2, boots);
-    px(6 - step, 16, 3, 2, boots);
 
     // Vệt kiếm khi tấn công
     if (this.attackTimer > 0) {
-      const slashX = this.facing > 0 ? sx + w * 0.5 : sx - w * 0.5 - 18;
+      const slashX = this.facing > 0 ? sx + spriteW * 0.5 : sx - spriteW * 0.5 - 18;
       cmd.drawQuad({
-        x: slashX, y: sy - h * 0.8, w: 18, h: 10,
+        x: slashX, y: sy - spriteH * 0.8, w: 18, h: 10,
         color: [...elem.lightRgb, 0.85], depthY: this.y + 0.1, layer: 2
       });
     }
 
     // Đèn điểm động (Vulkan Point Light) đi theo nhân vật
     lighting.addPointLight({
-      x: sx, y: sy - h * 0.5, radius: 75, intensity: 0.95, rgb: elem.lightRgb
+      x: sx, y: sy - spriteH * 0.5, radius: 75, intensity: 0.95, rgb: elem.lightRgb
     });
 
     // Tên & Chat Bubble trên lớp UI Overlay
@@ -163,13 +199,13 @@ export class Player25D {
       uctx.fillStyle = '#f8fafc';
       uctx.font = 'bold 7px "Courier New", monospace';
       uctx.textAlign = 'center';
-      uctx.fillText(`${this.saveState.name} Lv.${this.saveState.level}`, sx, sy - h - 10);
+      uctx.fillText(`${this.saveState.name} Lv.${this.saveState.level}`, sx, sy - spriteH - 10);
 
       if (this.chatBubble) {
         uctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-        uctx.fillRect(sx - 55, sy - h - 24, 110, 11);
+        uctx.fillRect(sx - 55, sy - spriteH - 24, 110, 11);
         uctx.fillStyle = '#facc15';
-        uctx.fillText(this.chatBubble, sx, sy - h - 16);
+        uctx.fillText(this.chatBubble, sx, sy - spriteH - 16);
       }
     });
   }

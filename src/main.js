@@ -1,5 +1,6 @@
 import { VulkanContext } from './graphics/vulkan/VulkanContext.js';
 import { CommandBuffer } from './graphics/vulkan/CommandBuffer.js';
+import { SpriteAtlasLoader } from './graphics/SpriteAtlasLoader.js';
 import { Lighting25D } from './graphics/vulkan/Lighting25D.js';
 import { RenderGraph } from './graphics/vulkan/RenderGraph.js';
 import { GameLoop } from './core/GameLoop.js';
@@ -7,6 +8,7 @@ import { EventSystem } from './core/EventSystem.js';
 import { InputManager } from './core/InputManager.js';
 import { AudioManager } from './core/AudioManager.js';
 import { SaveSystem } from './data/SaveSystem.js';
+import { SaveControls } from './ui/SaveControls.js';
 import { DayNightSystem } from './world/DayNightSystem.js';
 import { GameScene } from './scenes/GameScene.js';
 import { PixelFXManager } from './engine/PixelFXManager.js';
@@ -16,16 +18,23 @@ class ElementalChroniclesVulkanApp {
     this.canvas = document.getElementById('game-canvas');
     this.vulkan = new VulkanContext(this.canvas);
     this.cmd = new CommandBuffer();
+    const atlasLimit = this.vulkan.isWebGL2
+      ? this.vulkan.gl.getParameter(this.vulkan.gl.MAX_TEXTURE_SIZE)
+      : undefined;
+    this.spriteAtlas = new SpriteAtlasLoader({ maxAtlasSize: atlasLimit || undefined });
+    this.cmd.setSpriteAtlas(this.spriteAtlas);
+    // Startup is not blocked; scene fallback quads remain available until loading completes.
+    this.spriteAtlasReady = this.spriteAtlas.load();
     this.lighting = new Lighting25D();
     this.renderGraph = new RenderGraph(this.vulkan, this.cmd, this.lighting);
 
     this.events = new EventSystem();
     this.input = new InputManager({ touchRoot: document.getElementById('touch-controls') });
     this.audio = new AudioManager();
-    this.saveSystem = new SaveSystem();
+    this.saveSystem = new SaveSystem({ events: this.events });
+    this.saveControls = SaveControls.mount(this.saveSystem, document.getElementById('save-controls'));
     this.dayNight = new DayNightSystem();
     this.pixelFX = new PixelFXManager({ quality: 'HIGH' });
-    this.saveTimer = 0;
     this.fxBackCanvas = document.createElement('canvas');
     this.fxFrontCanvas = document.createElement('canvas');
     for (const canvas of [this.fxBackCanvas, this.fxFrontCanvas]) {
@@ -38,7 +47,6 @@ class ElementalChroniclesVulkanApp {
 
     window.addEventListener('pointerdown', () => this.audio.unlock(), { once: true });
     window.addEventListener('keydown', () => this.audio.unlock(), { once: true });
-    window.addEventListener('beforeunload', () => this.saveSystem.save());
 
     this.loop = new GameLoop(
       (dt) => this.update(dt),
@@ -49,11 +57,6 @@ class ElementalChroniclesVulkanApp {
   update(dt) {
     this.scene.update(dt);
     this.pixelFX.update(dt);
-    this.saveTimer += dt;
-    if (this.saveTimer >= 5) {
-      this.saveTimer %= 5;
-      this.saveSystem.save();
-    }
     this.input.endFrame();
   }
 

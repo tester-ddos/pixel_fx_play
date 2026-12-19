@@ -1,0 +1,45 @@
+{
+  "zone": "water",
+  "width": 480,
+  "height": 270,
+  "loop": "horizontal",
+  "layers": [
+    {
+      "path": "./background_water_far.png",
+      "width": 480,
+      "height": 270,
+      "horizontalLoop": true,
+      "relativeSpeed": 0.18,
+      "format": "RGB"
+    },
+    {
+      "path": "./background_water_near.png",
+      "width": 480,
+      "height": 270,
+      "horizontalLoop": true,
+      "relativeSpeed": 0.42,
+      "format": "RGBA",
+      "alphaMode": "binary",
+      "transparentBackground": true
+    }
+  ],
+  "palette": [
+    "#111827",
+    "#263445",
+    "#3e5962",
+    "#63827a",
+    "#a9b58a",
+    "#e5d7a8",
+    "#f4f0d8",
+    "#552e3a",
+    "#a94c4c",
+    "#ed8750",
+    "#f6c45b",
+    "#327da0",
+    "#58bdba",
+    "#7182b7",
+    "#ad8fd1",
+    "#eff7f0"
+  ],
+  "license": "project-generated"
+}
