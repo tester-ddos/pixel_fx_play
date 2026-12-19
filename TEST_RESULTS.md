@@ -15,8 +15,12 @@
 - `node --check` over all project JavaScript modules: PASS.
 - Relative module-resolution scan across 70 `.js`/`.mjs` files: PASS.
 - Browser launch from `index.html` served over HTTP: PASS. WebGL2 reported
-  active at 480×270; RGBA16F scene color and both bloom targets were
-  framebuffer-complete. The bright-pass/blur/composite ran with zero GL errors.
+  active at 480×270; RGBA16F scene color and both 240×135 RGBA16F bloom
+  targets were framebuffer-complete. The bright-pass/blur/composite ran with
+  zero GL errors.
+- Bloom fallback check: PASS. Forced the normalized RGBA8 path in-browser;
+  both fallback framebuffers were complete, then restored HDR targets and
+  rendered with zero GL errors.
 - Browser chat-bubble check: PASS. A simulated peer's bubble rendered to the
   UI canvas with the expected opaque bubble pixel; its message setter and
   expiry are also covered by `npm run check`.
@@ -38,5 +42,6 @@
 - Original v0.3.1 2D project regression; the full original project archive
   was not supplied, as recorded in `docs/BASELINE_AUDIT.md`.
 - WebGPU; the project uses WebGL2 and Canvas2D fallback.
-- HDR bloom uses a normalized RGBA8 intermediate blur target; only the scene
-  target uses RGBA16F when float color rendering is supported.
+- A physical browser/device without float color-rendering support was not
+  available; the normalized RGBA8 fallback was exercised by forcing the
+  unsupported-capability path in the browser.

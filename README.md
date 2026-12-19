@@ -42,10 +42,10 @@ site root; runtime imports and asset paths are relative to the project.
   and front passes around the post-process/UI passes.
 - WebGL2 instanced quads, ambient/day-night lighting, up to 16 point lights,
   half-resolution bright-pass/separable Gaussian bloom, ACES tone mapping and
-  a Canvas2D fallback. HDR scene color uses RGBA16F when the browser supports
-  float color rendering; otherwise bloom runs on the normalized scene target.
-  No WebGPU or Vulkan API is used: the "Vulkan-style" name describes the
-  render-graph organization only.
+  a Canvas2D fallback. The scene and bloom intermediates use RGBA16F when the
+  browser supports float color rendering; otherwise the bloom targets fall
+  back to normalized RGBA8. No WebGPU or Vulkan API is used: the
+  "Vulkan-style" name describes the render-graph organization only.
 
 ## Validate
 
@@ -68,8 +68,8 @@ PixelFX's MIT license, upstream notice, provenance and usage guidance are in
 - Character, NPC, creature and terrain art is assembled from pixel-snapped
   palette quads in code; no original v0.3.1 art pack was present in the
   supplied inputs. PixelFX renders real upstream effects and preview sheets.
-- Bloom is a low-resolution multi-pass blur with an RGBA8 bloom target, not a
-  high-dynamic-range floating-point bloom pipeline. Point-light processing is
-  capped by the selected graphics preset.
+- Bloom falls back to normalized RGBA8 targets when float color rendering is
+  unsupported or its HDR framebuffers are incomplete. Point-light processing
+  is capped by the selected graphics preset.
 - Mobile performance was exercised only through browser touch-event checks,
   not on a physical Android device.

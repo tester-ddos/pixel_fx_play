@@ -5,7 +5,8 @@
 - Added WebGL2 instanced quad rendering, post-process output, pixel UI overlay
   and Canvas2D fallback.
 - Replaced the bright-pixel bloom approximation with a half-resolution
-  bright-pass, separable Gaussian blur and ACES tone-mapping composite.
+  bright-pass, separable Gaussian blur and ACES tone-mapping composite, using
+  RGBA16F intermediates when supported with a verified RGBA8 fallback.
 - Added expiring local chat bubbles to simulated co-op peers.
 - Connected the existing GameLoop to the retained PixelFX manager, with back
   and front effect surfaces, quality budgets, ambient effects and interaction

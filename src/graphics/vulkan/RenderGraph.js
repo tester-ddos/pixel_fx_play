@@ -84,12 +84,34 @@ export class RenderGraph {
     this.bloomWidth = Math.max(1, Math.floor(this.vk.logicalWidth / 2));
     this.bloomHeight = Math.max(1, Math.floor(this.vk.logicalHeight / 2));
     this.bloomTargets = [];
+    const useHdr = this.vk.hdrSupported;
+    if (!this._allocateBloomTargets(useHdr)) {
+      this._destroyBloomTargets();
+      this.bloomUsesHDR = false;
+      if (!useHdr || !this._allocateBloomTargets(false)) {
+        this._destroyBloomTargets();
+        console.warn('[Renderer] Bloom targets unavailable; continuing without bloom.');
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        return;
+      }
+      console.warn('[Renderer] HDR bloom targets unavailable; using normalized targets.');
+    }
+    this.bloomUsesHDR = useHdr && this.bloomTargets.length === 2;
+    this.bloomInternalFormat = this.bloomUsesHDR ? gl.RGBA16F : gl.RGBA;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+
+  _allocateBloomTargets(hdr) {
+    const gl = this.vk.gl;
+    const internalFormat = hdr ? gl.RGBA16F : gl.RGBA;
+    const type = hdr ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
+    const filter = hdr && !this.vk.floatLinearSupported ? gl.NEAREST : gl.LINEAR;
     for (let i = 0; i < 2; i++) {
       const texture = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, this.bloomWidth, this.bloomHeight, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, this.bloomWidth, this.bloomHeight, 0, gl.RGBA, type, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
@@ -97,16 +119,12 @@ export class RenderGraph {
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
-        gl.deleteFramebuffer(framebuffer);
-        gl.deleteTexture(texture);
-        this._destroyBloomTargets();
-        console.warn('[Renderer] Bloom targets unavailable; continuing without bloom.');
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        return;
+        this.bloomTargets.push({ framebuffer, texture });
+        return false;
       }
       this.bloomTargets.push({ framebuffer, texture });
     }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return true;
   }
 
   _destroyBloomTargets() {
