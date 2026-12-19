@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elemental Chronicles — PixelFX Gallery</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0c1220; color: #e5edf8; }
+    body { margin: 0; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { color: #9fb0c8; max-width: 760px; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 14px; margin-top: 20px; }
+    figure { margin: 0; padding: 12px; background: #151f31; border: 1px solid #2a3a52; border-radius: 8px; }
+    canvas { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #080d16; image-rendering: pixelated; }
+    figcaption { padding-top: 9px; font-size: 13px; color: #d5e3f5; }
+    small { display:block; color:#8095b2; margin-top:4px; }
+    a { color: #83c5ff; }
+  </style>
+</head>
+<body>
+  <h1>PixelFX — Effect Gallery</h1>
+  <p>Trang xem trước độc lập. Game chính vẫn chạy bằng GameLoop/Renderer hiện tại; gallery chỉ phục vụ kiểm tra hình ảnh và không thay thế scene/gameplay.</p>
+  <p><a href="./index.html">← Quay lại game</a> · <a href="./pixelfx-gallery.html">Contact sheet gallery</a></p>
+  <div class="grid" id="gallery"></div>
+  <script type="module" src="./src/pixelfx-gallery.js"></script>
+</body>
+</html>
