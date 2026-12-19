@@ -1,5 +1,6 @@
 import { GameConfig } from '../config/GameConfig.js';
 import { IsoDepthEngine } from '../core/IsoDepthEngine.js';
+import { getCharacter } from '../data/CharacterCatalog.js';
 
 /**
  * Hệ thống chiến đấu thời gian thực 2.5D + Phản ứng 4 Nguyên Tố (Hỏa, Thủy, Mộc, Lôi)
@@ -46,7 +47,8 @@ export class CombatSystem {
 
     const elemKey = player.saveState.element;
     const elem = GameConfig.ELEMENTS[elemKey];
-    const skillDmg = player.saveState.atk * 2.1;
+    const character = getCharacter(player.saveState.characterId);
+    const skillDmg = player.saveState.atk * character.skillMultiplier;
     const skillEffects = {
       FIRE: 'fire/torch',
       WATER: 'water/splash',
@@ -62,7 +64,7 @@ export class CombatSystem {
         this.spawnDamageText(
           enemy.x,
           enemy.y - 26,
-          reaction ? `REACTION -${dealt}!` : `${elem.name.toUpperCase()} -${dealt}!`,
+          reaction ? `REACTION -${dealt}!` : `${character.skillName.toUpperCase()} -${dealt}!`,
           reaction ? '#facc15' : elem.color
         );
         if (enemy.isDead) this._onEnemyDefeated(player, enemy);

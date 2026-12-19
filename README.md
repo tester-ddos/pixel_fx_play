@@ -27,7 +27,13 @@ site root; runtime imports and asset paths are relative to the project.
 - `Q`: cycle Fire, Water, Wood and Lightning; `E`: gather, use NPCs or gates.
 - `F`: fish near the lake; press `Space` when the marker is inside the green zone.
 - `I`: open/close inventory.
-- Android/touch devices: on-screen D-pad and action buttons.
+- Android/touch devices: virtual analog joystick and grouped action buttons.
+- On touch devices, the game requests fullscreen and landscape orientation when
+  you start. If the browser blocks either request, rotate the device manually.
+
+The title screen includes character selection, game information, and working
+audio/effects settings. Kael is the balanced starter; Mira is a female
+spellcaster with her own sprite sheet and a stronger `Tinh Vu` elemental skill.
 
 ## Implemented systems
 
@@ -35,6 +41,9 @@ site root; runtime imports and asset paths are relative to the project.
   shadows, perspective scale, depth-sorted objects and pixel-snapped drawing.
 - A traversable world with terrain tiles, trees, ore/crystal nodes, four NPCs,
   elemental enemies, dungeon and world-boss gates, a lake and an arena.
+- A title/menu flow, playable character selection, readable NPC nameplates,
+  interaction dialogue, and a 32x32 female character with idle/walk/jump/
+  attack/skill/fishing animation frames.
 - Combat, resource gathering, weapon/armor crafting, a four-step quest chain,
   weighted fishing, multi-floor dungeon minibosses, a local PvP bot/rank,
   inventory UI and localStorage saves.
@@ -55,8 +64,8 @@ node tools/validate-assets.mjs
 ```
 
 The browser entry point is `index.html`; smoke coverage is in `tests/`.
-`npm run check` runs gameplay, offline-save, sprite-atlas and PixelFX smoke
-tests.
+`npm run check` runs gameplay, offline-save, sprite-atlas, PixelFX, and
+touch-joystick smoke tests.
 PixelFX's MIT license, upstream notice, provenance and usage guidance are in
 `vendor/pixelfx/`, `THIRD_PARTY_NOTICES.md`, `UPSTREAM.md` and
 `PIXELFX_USAGE.md`.
@@ -98,5 +107,8 @@ load those group JSON files through `SpriteAtlasLoader.getBackground`.
 - Bloom falls back to normalized RGBA8 targets when float color rendering is
   unsupported or its HDR framebuffers are incomplete. Point-light processing
   is capped by the selected graphics preset.
+- Full-bleed mobile landscape scales the 480×270 canvas to the device viewport;
+  very wide aspect ratios may stretch pixels horizontally. The portrait view
+  asks the player to rotate instead of shrinking the game into a small frame.
 - Mobile performance was exercised only through browser touch-event checks,
   not on a physical Android device.

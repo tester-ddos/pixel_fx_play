@@ -2,6 +2,7 @@
   "version": 1,
   "assets": [
     { "id": "player.traveler", "src": "./assets/characters/traveler_sheet.png", "metadata": "./assets/characters/traveler_sheet.json", "license": "project-generated" },
+    { "id": "player.wayfarer_female", "src": "./assets/characters/wayfarer_female.png", "metadata": "./assets/characters/wayfarer_female.json", "license": "project-generated" },
     { "id": "npc.elder_sol", "src": "./assets/npcs/npc_elder_sol.png", "metadata": "./assets/npcs/npc_elder_sol.json", "license": "project-generated" },
     { "id": "npc.smith_vulcan", "src": "./assets/npcs/npc_smith_vulcan.png", "metadata": "./assets/npcs/npc_smith_vulcan.json", "license": "project-generated" },
     { "id": "npc.fisher_kai", "src": "./assets/npcs/npc_fisher_kai.png", "metadata": "./assets/npcs/npc_fisher_kai.json", "license": "project-generated" },

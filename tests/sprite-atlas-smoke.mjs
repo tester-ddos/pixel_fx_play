@@ -113,6 +113,14 @@ assert.equal(commandBuffer.drawSprite({
   time: 0.3,
   flipX: true
 }), true);
+assert.equal(commandBuffer.drawSprite({
+  id: 'player.wayfarer_female',
+  x: 140,
+  y: 100,
+  animation: 'skill',
+  time: 0.3
+}), true, 'female character skill animation resolves from the atlas');
+assert.equal(commandBuffer.quadCommands[1].spriteFrame.frameIndex, 20);
 const spriteCommand = commandBuffer.quadCommands[0];
 assert.deepEqual({
   x: spriteCommand.x,

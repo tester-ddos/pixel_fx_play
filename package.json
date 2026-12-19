@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node tests/smoke.mjs && node tests/save-offline-smoke.mjs && node tests/sprite-atlas-smoke.mjs && node tests/pixelfx-smoke.mjs"
+    "check": "node tests/smoke.mjs && node tests/save-offline-smoke.mjs && node tests/sprite-atlas-smoke.mjs && node tests/pixelfx-smoke.mjs && node tests/touch-controls-smoke.mjs"
   }
 }

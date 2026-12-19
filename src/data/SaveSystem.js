@@ -1,7 +1,9 @@
 import { GameConfig } from '../config/GameConfig.js';
+import { CHARACTER_CATALOG } from './CharacterCatalog.js';
 
 export const DEFAULT_SAVE = Object.freeze({
   name: 'Traveler',
+  characterId: 'traveler',
   level: 1,
   xp: 0,
   nextXp: 100,
@@ -32,6 +34,7 @@ const SAVE_EVENT_NAMES = [
 ];
 
 const QUEST_IDS = new Set(['q_gather_1', 'q_forge_1', 'q_fish_1', 'q_arena_1']);
+const CHARACTER_IDS = new Set(CHARACTER_CATALOG.map((character) => character.id));
 const isFiniteNumber = (value) => typeof value === 'number' && Number.isFinite(value);
 const isNonNegativeNumber = (value) => isFiniteNumber(value) && value >= 0;
 
@@ -80,6 +83,7 @@ export class SaveSystem {
     return {
       ...this.cloneDefault(),
       ...saved,
+      characterId: saved.characterId ?? DEFAULT_SAVE.characterId,
       saveVersion: 1,
       inventory: { ...DEFAULT_SAVE.inventory, ...(saved.inventory || {}) },
       fishCaught: { ...DEFAULT_SAVE.fishCaught, ...(saved.fishCaught || {}) },
@@ -160,6 +164,10 @@ export class SaveSystem {
       errors.push(`Unsupported saveVersion: ${String(value.saveVersion)}.`);
     }
     if (typeof value.name !== 'string' || !value.name.trim()) errors.push('name must be a non-empty string.');
+    if (value.characterId !== undefined &&
+        (typeof value.characterId !== 'string' || !CHARACTER_IDS.has(value.characterId))) {
+      errors.push(`characterId must be one of ${[...CHARACTER_IDS].join(', ')}.`);
+    }
 
     for (const key of ['level', 'xp', 'nextXp', 'gold', 'pvpRating', 'maxHp', 'hp', 'maxStamina', 'stamina', 'atk', 'def', 'weaponTier']) {
       if (!isNonNegativeNumber(value[key])) errors.push(`${key} must be a non-negative number.`);

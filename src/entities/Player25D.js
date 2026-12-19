@@ -1,5 +1,6 @@
 import { GameConfig } from '../config/GameConfig.js';
 import { IsoDepthEngine } from '../core/IsoDepthEngine.js';
+import { getCharacter } from '../data/CharacterCatalog.js';
 
 export class Player25D {
   constructor(saveState) {
@@ -53,10 +54,14 @@ export class Player25D {
 
     let dx = 0;
     let dy = 0;
-    if (input.isDownAny('KeyA', 'ArrowLeft')) dx -= 1;
-    if (input.isDownAny('KeyD', 'ArrowRight')) dx += 1;
-    if (input.isDownAny('KeyW', 'ArrowUp')) dy -= 1;
-    if (input.isDownAny('KeyS', 'ArrowDown')) dy += 1;
+    if (typeof input.getMovementVector === 'function') {
+      ({ x: dx, y: dy } = input.getMovementVector());
+    } else {
+      if (input.isDownAny('KeyA', 'ArrowLeft')) dx -= 1;
+      if (input.isDownAny('KeyD', 'ArrowRight')) dx += 1;
+      if (input.isDownAny('KeyW', 'ArrowUp')) dy -= 1;
+      if (input.isDownAny('KeyS', 'ArrowDown')) dy += 1;
+    }
 
     this.isMoving = dx !== 0 || dy !== 0;
     if (dx !== 0 && Math.abs(dx) >= Math.abs(dy)) {
@@ -104,7 +109,8 @@ export class Player25D {
     const h = 18 * unit;
     const elem = GameConfig.ELEMENTS[this.saveState.element] || GameConfig.ELEMENTS.FIRE;
     const step = this.isMoving ? Math.floor(this.animationTime) % 2 : 0;
-    const spriteId = 'player.traveler';
+    const character = getCharacter(this.saveState.characterId);
+    const spriteId = character.spriteId;
     const sprite = cmd.spriteAtlas?.get(spriteId);
     const action = this.isFishing ? 'fish'
       : this.skillCooldown > 2.2 ? 'skill'
@@ -202,10 +208,33 @@ export class Player25D {
       uctx.fillText(`${this.saveState.name} Lv.${this.saveState.level}`, sx, sy - spriteH - 10);
 
       if (this.chatBubble) {
-        uctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-        uctx.fillRect(sx - 55, sy - spriteH - 24, 110, 11);
-        uctx.fillStyle = '#facc15';
-        uctx.fillText(this.chatBubble, sx, sy - spriteH - 16);
+        uctx.font = '7px "Courier New", monospace';
+        const maxWidth = 340;
+        const lines = [];
+        let line = '';
+        for (const word of this.chatBubble.split(/\s+/)) {
+          const candidate = line ? `${line} ${word}` : word;
+          if (line && uctx.measureText(candidate).width > maxWidth) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = candidate;
+          }
+        }
+        if (line) lines.push(line);
+        const visibleLines = lines.slice(0, 3);
+        const panelX = 60;
+        const panelY = 48;
+        const panelHeight = visibleLines.length * 9 + 5;
+        uctx.fillStyle = 'rgba(9, 13, 22, 0.92)';
+        uctx.fillRect(panelX, panelY, 360, panelHeight);
+        uctx.strokeStyle = '#f6c45b';
+        uctx.strokeRect(panelX + 0.5, panelY + 0.5, 359, panelHeight - 1);
+        uctx.fillStyle = '#f4f0d8';
+        uctx.textAlign = 'center';
+        visibleLines.forEach((text, index) => {
+          uctx.fillText(text, 240, panelY + 10 + index * 9, maxWidth);
+        });
       }
     });
   }

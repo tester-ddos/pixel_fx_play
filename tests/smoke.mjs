@@ -52,6 +52,19 @@ player.saveState.stamina = 100;
 combat.performElementalSkill(player, [enemy], camera);
 assert.equal(player.saveState.stamina, 75, 'elemental skill spends stamina');
 assert.ok(fxCalls.length > 0, 'combat dispatches PixelFX effects');
+const createSkillTrial = (characterId) => {
+  const skillPlayer = new Player25D({ ...save.state, characterId, atk: 20, stamina: 100 });
+  const target = new Enemy25D({
+    id: `skill-${characterId}`, name: 'Skill target',
+    x: skillPlayer.x + 10, y: skillPlayer.y, maxHp: 1000, element: 'WATER'
+  });
+  combat.performElementalSkill(skillPlayer, [target], camera);
+  return target.maxHp - target.hp;
+};
+assert.ok(
+  createSkillTrial('wayfarer_female') > createSkillTrial('traveler'),
+  'Mira has a stronger named elemental skill than Kael'
+);
 
 const quests = new QuestSystem(events);
 quests.init(save.state);

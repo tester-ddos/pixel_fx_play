@@ -8,6 +8,9 @@ project-created assets. The PNG sheets were generated offline with local
 tools, including Pillow and Python's standard-library PNG encoding, and used
 no third-party art input. These assets are not claimed to be CC0 or public
 domain.
+The additional `wayfarer_female.png` sprite sheet is generated
+deterministically by `tools/generate_wayfarer_female.py` using Python's
+standard library and the project's existing 16-color palette.
 
 The repository's existing project license, if and where declared, continues to
 cover project-created source and integration code. Procedural art whose

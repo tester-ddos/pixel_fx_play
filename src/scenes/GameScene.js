@@ -338,11 +338,20 @@ export class GameScene {
       const sx = Math.round(npc.x - cam.x);
       const sy = Math.round(npc.y - cam.y);
       this._enqueueNpc(cmd, npc, sx, sy);
+      if (sx < -56 || sx > 536) continue;
       cmd.drawUI((uctx) => {
-        uctx.fillStyle = '#facc15';
-        uctx.font = 'bold 6px "Courier New", monospace';
+        const labelX = Math.max(58, Math.min(422, sx));
+        uctx.fillStyle = 'rgba(9, 13, 22, 0.9)';
+        uctx.fillRect(labelX - 56, sy - 48, 112, 18);
+        uctx.strokeStyle = '#63827a';
+        uctx.strokeRect(labelX - 55.5, sy - 47.5, 111, 17);
         uctx.textAlign = 'center';
-        uctx.fillText(`${npc.name} [${npc.role}]`, sx, sy - 22);
+        uctx.fillStyle = '#f6c45b';
+        uctx.font = 'bold 7px "Courier New", monospace';
+        uctx.fillText(npc.name, labelX, sy - 39);
+        uctx.fillStyle = '#a9b58a';
+        uctx.font = '6px "Courier New", monospace';
+        uctx.fillText(`[E] ${npc.role}`, labelX, sy - 32);
       });
     }
 
@@ -400,7 +409,8 @@ export class GameScene {
       dayNight,
       vulkanContext: vulkan,
       activeQuestDone,
-      inventoryOpen: this.inventoryOpen
+      inventoryOpen: this.inventoryOpen,
+      touchMode: this.app.input.touchEnabled
     });
   }
 

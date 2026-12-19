@@ -33,8 +33,15 @@
   open/close, resource gathering and fishing reward: PASS.
 - Browser fallback simulation: Canvas2D fallback initialized and rendered test
   world pixels plus UI overlay: PASS.
-- Browser touch-event simulation: touch mode detection, D-pad key down/up and
-  active-control state: PASS.
+- `node tests/touch-controls-smoke.mjs`: analog joystick range/dead zone,
+  normalized diagonals, multitouch, pointer cancellation, action buttons and
+  player movement vector: PASS.
+- Browser menu flow: information, audio/effects settings, Kael/Mira selection,
+  persisted character choice, female atlas sprite visible in gameplay, and
+  named NPC dialogue: PASS.
+- Responsive viewport checks at 844×390 and 390×844: landscape fills the
+  viewport without a bordered canvas; portrait shows the rotate-device prompt.
+  Touch joystick output moved the game character in-browser: PASS.
 - Fresh browser load and render: zero console errors or warnings. Manual
   Canvas2D readback can emit a browser performance warning and is not part of
   normal gameplay.
@@ -42,6 +49,9 @@
 ## NOT TESTED
 
 - Physical Android device, battery and low-end GPU profiling.
+- Physical Android fullscreen/orientation-lock behavior; the browser request is
+  initiated from the Play gesture and portrait fallback is implemented, but
+  device-specific permission behavior remains unverified.
 - Online multiplayer/shared-world play is not implemented. `NetworkSyncStub`
   remains disconnected with no peers or transport; arena PvP uses a local bot.
 - Original v0.3.1 2D project regression; the full original project archive

@@ -1,8 +1,12 @@
 import { GameConfig } from '../config/GameConfig.js';
+import { getCharacter } from '../data/CharacterCatalog.js';
 
 export class HUD {
-  enqueueRender(cmd, { saveState, dayNight, vulkanContext, activeQuestDone, inventoryOpen = false }) {
+  enqueueRender(cmd, {
+    saveState, dayNight, vulkanContext, activeQuestDone, inventoryOpen = false, touchMode = false
+  }) {
     const elem = GameConfig.ELEMENTS[saveState.element] || GameConfig.ELEMENTS.FIRE;
+    const character = getCharacter(saveState.characterId);
 
     cmd.drawUI((uctx, spriteAtlas) => {
       // Bảng chỉ số góc trái trên
@@ -50,12 +54,14 @@ export class HUD {
       uctx.fillStyle = activeQuestDone ? '#4ade80' : '#facc15';
       uctx.fillText(activeQuestDone ? 'QUEST: HOÀN THÀNH!' : 'QUEST: HẠ QUÁI / KHAI THÁC (2)', 468, 35);
 
-      // Thanh phím tắt dưới đáy
-      uctx.fillStyle = 'rgba(9, 13, 22, 0.78)';
-      uctx.fillRect(6, 254, 468, 12);
-      uctx.fillStyle = '#94a3b8';
-      uctx.textAlign = 'center';
-      uctx.fillText('[WASD] Đi | [SHIFT] Chạy | [SPACE] Nhảy | [J] Đánh | [K] Skill | [Q] Hệ | [E] Dùng | [F] Câu | [I] Túi', 240, 262);
+      if (!touchMode) {
+        uctx.fillStyle = 'rgba(9, 13, 22, 0.78)';
+        uctx.fillRect(6, 254, 468, 12);
+        uctx.fillStyle = '#94a3b8';
+        uctx.textAlign = 'center';
+        uctx.font = '6px "Courier New", monospace';
+        uctx.fillText(`[WASD] ĐI | [J] COMBO | [K] ${character.skillName.toUpperCase()} | [Q] HỆ | [E] DÙNG | [I] TÚI`, 240, 262);
+      }
 
       if (inventoryOpen) {
         uctx.fillStyle = 'rgba(9, 13, 22, 0.94)';

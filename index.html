@@ -2,34 +2,44 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Elemental Chronicles 2.5D — Vulkan-Style GPU Pipeline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Elemental Chronicles 2.5D — Hành trình nguyên tố</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/menu.css" />
 </head>
 <body>
   <div id="game-container">
     <canvas id="game-canvas"></canvas>
-    <div id="touch-controls" aria-label="Touch Controls">
-      <div class="tc-dpad">
-        <button type="button" class="tc-btn tc-up" data-control="up">▲</button>
-        <div class="tc-mid-row">
-          <button type="button" class="tc-btn tc-left" data-control="left">◀</button>
-          <button type="button" class="tc-btn tc-down" data-control="down">▼</button>
-          <button type="button" class="tc-btn tc-right" data-control="right">▶</button>
+    <div id="touch-controls" aria-label="Điều khiển cảm ứng">
+      <div class="tc-movement">
+        <div class="tc-joystick" data-joystick role="application" aria-label="Joystick di chuyển">
+          <span class="tc-joystick-ring" aria-hidden="true"></span>
+          <span class="tc-joystick-thumb" data-joystick-thumb aria-hidden="true"></span>
         </div>
+        <span class="tc-control-hint">DI CHUYỂN</span>
       </div>
-      <div class="tc-actions">
-        <button type="button" class="tc-btn tc-act" data-control="jump">JUMP</button>
-        <button type="button" class="tc-btn tc-act tc-atk" data-control="attack">ATK</button>
-        <button type="button" class="tc-btn tc-act tc-skill" data-control="skill">SKILL</button>
-        <button type="button" class="tc-btn tc-act tc-int" data-control="interact">ACT</button>
-        <button type="button" class="tc-btn tc-act" data-control="fish">FISH</button>
-        <button type="button" class="tc-btn tc-act" data-control="element">ELEM</button>
-        <button type="button" class="tc-btn tc-act" data-control="inventory">BAG</button>
+      <div class="tc-right-controls" aria-label="Hành động">
+        <div class="tc-utility-actions">
+          <button type="button" class="tc-btn tc-utility" data-control="inventory" aria-label="Túi đồ">TÚI</button>
+          <button type="button" class="tc-btn tc-utility" data-control="element" aria-label="Đổi nguyên tố">HỆ</button>
+          <button type="button" class="tc-btn tc-utility" data-control="fish" aria-label="Câu cá">CÂU</button>
+        </div>
+        <div class="tc-primary-actions">
+          <button type="button" class="tc-btn tc-primary tc-act" data-control="jump" aria-label="Nhảy">NHẢY</button>
+          <button type="button" class="tc-btn tc-primary tc-atk" data-control="attack" aria-label="Tấn công">ĐÁNH</button>
+          <button type="button" class="tc-btn tc-primary tc-skill" data-control="skill" aria-label="Kỹ năng nguyên tố">KỸ NĂNG</button>
+          <button type="button" class="tc-btn tc-interact tc-int" data-control="interact" aria-label="Tương tác">DÙNG</button>
+        </div>
       </div>
     </div>
     <div id="save-controls" aria-label="Local save tools"></div>
+    <div id="menu-root"></div>
+  </div>
+  <div id="rotate-prompt" role="status" aria-live="polite">
+    <span class="rotate-icon" aria-hidden="true">▰</span>
+    <strong>Hãy xoay ngang thiết bị</strong>
+    <span>Elemental Chronicles được thiết kế cho màn hình ngang.</span>
   </div>
   <script type="module" src="./src/main.js"></script>
 </body>

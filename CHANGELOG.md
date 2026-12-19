@@ -16,6 +16,12 @@
   camera follow, combat, NPC interaction, gathering, crafting, fishing,
   quests, dungeon floors, a local PvP bot and inventory persistence.
 - Added touch controls and a browser smoke test suite.
+- Added a title screen with playable character selection, information and
+  functional audio/effects settings; added the 32x32 Mira sprite sheet and her
+  stronger Tinh Vu elemental skill.
+- Replaced the touch D-pad with an analog joystick, grouped mobile actions,
+  added a landscape/full-viewport layout with a portrait rotate prompt, and
+  improved NPC nameplates and wrapped dialogue.
 - Added local validated JSON save import/export, lifecycle/event autosaves,
   and a reachable save-controls UI.
 - Added project-generated sprite, tileset, prop, icon and parallax sheets with

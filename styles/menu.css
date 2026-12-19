@@ -1,0 +1,493 @@
+#menu-root {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+}
+
+#menu-root[hidden] {
+  display: none;
+}
+
+#game-container:not(.is-playing) #touch-controls {
+  display: none !important;
+}
+
+#game-container:not(.is-playing) #save-controls {
+  visibility: hidden;
+}
+
+.start-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: clamp(6px, 2vw, 14px);
+  background:
+    linear-gradient(135deg, rgba(7, 10, 16, 0.88), rgba(11, 24, 32, 0.78)),
+    repeating-linear-gradient(0deg, transparent 0 7px, rgba(148, 163, 184, 0.025) 7px 8px);
+  color: #f4f0d8;
+  font-family: "Courier New", monospace;
+  -webkit-overflow-scrolling: touch;
+}
+
+.menu-glow {
+  position: absolute;
+  width: min(38vw, 360px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(1px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.menu-glow-one {
+  top: -34%;
+  left: -12%;
+  background: radial-gradient(circle, #58bdba, transparent 68%);
+}
+
+.menu-glow-two {
+  right: -15%;
+  bottom: -42%;
+  background: radial-gradient(circle, #a94c4c, transparent 68%);
+}
+
+.menu-frame {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 430px);
+  max-height: 100%;
+  overflow: auto;
+  padding: clamp(10px, 2.6vw, 18px);
+  border: 1px solid rgba(169, 181, 138, 0.68);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.97), rgba(9, 13, 22, 0.97));
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), inset 0 0 0 4px rgba(30, 41, 59, 0.5);
+  scrollbar-color: #63827a #111827;
+}
+
+.menu-frame::before,
+.menu-frame::after {
+  position: absolute;
+  z-index: -1;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #f6c45b;
+  content: "";
+}
+
+.menu-frame::before {
+  top: 5px;
+  left: 5px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.menu-frame::after {
+  right: 5px;
+  bottom: 5px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.menu-brand {
+  position: relative;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(99, 130, 122, 0.48);
+  text-align: center;
+}
+
+.menu-kicker,
+.menu-chip {
+  color: #a9b58a;
+  font-size: 7px;
+  font-weight: bold;
+  letter-spacing: 0.18em;
+}
+
+.menu-brand h1 {
+  margin: 3px 0 1px;
+  color: #f4f0d8;
+  font-size: clamp(16px, 4vw, 22px);
+  line-height: 0.92;
+  letter-spacing: 0.12em;
+  text-shadow: 2px 2px #552e3a, 0 0 12px rgba(88, 189, 186, 0.3);
+}
+
+.menu-brand h1 em {
+  color: #f6c45b;
+  font-size: 0.84em;
+  font-style: normal;
+}
+
+.menu-brand p {
+  color: #94a3b8;
+  font-size: 7px;
+  letter-spacing: 0.08em;
+}
+
+.menu-content {
+  padding: 9px 0 7px;
+}
+
+.menu-copy {
+  text-align: center;
+}
+
+.menu-copy h2,
+.menu-subheading h2 {
+  margin: 5px 0;
+  color: #f6c45b;
+  font-size: clamp(11px, 2.6vw, 14px);
+}
+
+.menu-copy p,
+.menu-subheading p {
+  max-width: 330px;
+  margin: 0 auto;
+  color: #cbd5e1;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.menu-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.menu-button {
+  min-height: 28px;
+  padding: 5px 8px;
+  border: 1px solid #475569;
+  background: rgba(30, 41, 59, 0.92);
+  color: #e2e8f0;
+  font: bold 8px "Courier New", monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.menu-button-primary {
+  grid-column: 1 / -1;
+  border-color: #d6a948;
+  background: linear-gradient(180deg, #9a6a22, #704a1c);
+  color: #fff7db;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.15), 0 3px rgba(52, 35, 18, 0.6);
+}
+
+.menu-button span {
+  margin-left: 5px;
+  color: #f6c45b;
+}
+
+.menu-button:hover,
+.menu-button:focus-visible,
+.menu-back:hover,
+.quality-button:hover {
+  outline: 1px solid #58bdba;
+  outline-offset: 1px;
+}
+
+.menu-footer {
+  padding-top: 6px;
+  border-top: 1px solid rgba(99, 130, 122, 0.35);
+  color: #7182b7;
+  font-size: 6px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.menu-subheading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.menu-subheading p {
+  margin: 0;
+}
+
+.menu-back {
+  display: grid;
+  place-items: center;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  border: 1px solid #475569;
+  background: #131b2e;
+  color: #f6c45b;
+  font: bold 15px "Courier New", monospace;
+  cursor: pointer;
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.character-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px;
+  border: 1px solid #334155;
+  background: rgba(17, 24, 39, 0.96);
+  color: #e2e8f0;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.character-card.is-selected {
+  border-color: #f6c45b;
+  box-shadow: inset 0 0 0 1px rgba(246, 196, 91, 0.35), 0 0 10px rgba(246, 196, 91, 0.13);
+}
+
+.character-card-title {
+  color: #f6c45b;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.character-card-title small,
+.character-skill small {
+  display: block;
+  margin-top: 2px;
+  color: #a9b58a;
+  font-size: 6px;
+  font-weight: normal;
+}
+
+.character-preview {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 3px auto;
+  background-size: 600% 400%;
+  background-position: left top;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.character-preview--traveler {
+  background-image: url("../assets/characters/traveler_sheet.png");
+  background-size: 2400% 100%;
+}
+
+.character-preview--female {
+  background-image: url("../assets/characters/wayfarer_female.png");
+}
+
+.character-description {
+  min-height: 25px;
+  color: #cbd5e1;
+  font-size: 6px;
+  line-height: 1.35;
+}
+
+.character-skill {
+  width: 100%;
+  margin-top: 4px;
+  padding: 4px 2px;
+  border-top: 1px solid #334155;
+  color: #58bdba;
+  font-size: 7px;
+}
+
+.menu-start {
+  width: 100%;
+  min-height: 30px;
+  margin-top: 7px;
+}
+
+.information-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.information-grid section {
+  padding: 7px;
+  border: 1px solid #334155;
+  background: rgba(17, 24, 39, 0.82);
+}
+
+.information-grid h3 {
+  margin-bottom: 5px;
+  color: #58bdba;
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.information-grid p {
+  margin: 4px 0;
+  color: #cbd5e1;
+  font-size: 7px;
+  line-height: 1.4;
+}
+
+.information-grid b {
+  color: #f6c45b;
+}
+
+.settings-list {
+  display: grid;
+  gap: 6px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid #334155;
+  background: rgba(17, 24, 39, 0.82);
+}
+
+.settings-row b,
+.settings-row small {
+  display: block;
+}
+
+.settings-row b {
+  color: #f4f0d8;
+  font-size: 8px;
+}
+
+.settings-row small {
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: 6px;
+}
+
+.settings-toggle {
+  flex: 0 0 76px;
+}
+
+.settings-quality {
+  flex-wrap: wrap;
+}
+
+.quality-options {
+  display: flex;
+  gap: 3px;
+}
+
+.quality-button {
+  min-width: 38px;
+  min-height: 23px;
+  border: 1px solid #475569;
+  background: #131b2e;
+  color: #cbd5e1;
+  font: bold 6px "Courier New", monospace;
+  cursor: pointer;
+}
+
+.quality-button.is-selected {
+  border-color: #58bdba;
+  color: #a9f3ec;
+}
+
+#rotate-prompt {
+  display: none;
+}
+
+@media (pointer: coarse) and (orientation: landscape), (max-width: 960px) and (orientation: landscape) {
+  body {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  #game-container {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    border: 0;
+    box-shadow: none;
+    background: #070a10;
+  }
+
+  #game-canvas,
+  .game-canvas-fallback {
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+}
+
+@media (pointer: coarse) and (orientation: portrait), (max-width: 760px) and (orientation: portrait) {
+  #rotate-prompt {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    padding: 24px;
+    background: #070a10;
+    color: #f4f0d8;
+    font: 12px "Courier New", monospace;
+    text-align: center;
+  }
+
+  #rotate-prompt strong {
+    color: #f6c45b;
+    font-size: 16px;
+  }
+
+  #rotate-prompt span:last-child {
+    max-width: 280px;
+    color: #94a3b8;
+  }
+
+  .rotate-icon {
+    width: 52px;
+    height: 36px;
+    border: 3px solid #58bdba;
+    border-radius: 4px;
+    color: #58bdba;
+    font-size: 0;
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-height: 390px) {
+  .menu-frame {
+    padding: 8px 12px;
+  }
+
+  .menu-brand {
+    padding-bottom: 5px;
+  }
+
+  .menu-brand h1 {
+    font-size: 16px;
+  }
+
+  .menu-content {
+    padding: 6px 0 5px;
+  }
+
+  .character-preview {
+    width: 52px;
+    height: 52px;
+  }
+
+  .character-description {
+    min-height: 18px;
+  }
+}

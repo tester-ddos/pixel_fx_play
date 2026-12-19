@@ -92,6 +92,7 @@ const stateBeforeRejectedImport = JSON.stringify(save.state);
 const storedBeforeRejectedImport = storage.get(GameConfig.STORAGE_KEYS.SAVE);
 for (const [invalidFields, expectedError] of [
   [{ element: 'VOID' }, /element must be one of/],
+  [{ characterId: 'unknown-hero' }, /characterId must be one of/],
   [{ quests: { ...save.state.quests, activeId: 'q_unknown' } }, /supported quest ID or null/]
 ]) {
   const invalidIdentifierSave = {

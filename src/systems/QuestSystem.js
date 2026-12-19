@@ -63,14 +63,16 @@ export class QuestSystem {
       } else {
         craftingSystem.craftWeaponUpgrade(player);
       }
+      player.say(`${npc.name}: ${player.chatBubble}`);
     } else if (npc.role === 'PVP') {
       arenaSystem.spawnPvpDuelBot(player, enemies);
+      player.say(`${npc.name}: Đối thủ đã vào đấu trường!`);
     } else if (npc.role === 'FISHING') {
-      player.say('Đứng tại bến hồ và nhấn [F], rồi nhấn [SPACE] đúng lúc!');
+      player.say(`${npc.name}: Đứng tại bến hồ, nhấn [F] rồi [SPACE] đúng lúc!`);
     } else if (npc.role === 'QUEST') {
-      if (activeId === 'q_gather_1') player.say('Sol: Hãy hạ hai quái hoặc khai thác hai nút tài nguyên.');
-      else if (activeId) player.say('Sol: Tốt lắm! Hãy tìm người dân có dấu nhiệm vụ tiếp theo.');
-      else player.say('Sol: Hành trình của ngươi đã hoàn thành. Cổng Hư Không vẫn còn thử thách.');
+      if (activeId === 'q_gather_1') player.say(`${npc.name}: Hãy hạ hai quái hoặc khai thác hai nút tài nguyên.`);
+      else if (activeId) player.say(`${npc.name}: Tốt lắm! Hãy tìm người dân có dấu nhiệm vụ tiếp theo.`);
+      else player.say(`${npc.name}: Hành trình đã hoàn thành. Cổng Hư Không vẫn còn thử thách.`);
     }
   }
 }
